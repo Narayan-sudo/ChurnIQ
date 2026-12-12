@@ -40,7 +40,6 @@ function Login() {
                 throw new Error("Login response did not contain a token.");
             }
 
-            // Store token and verify the session through AuthContext.
             await login(token);
 
             navigate("/", { replace: true });
@@ -56,11 +55,21 @@ function Login() {
         }
     };
 
+    const inputClass =
+        "w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-10 pr-4 py-3 bg-transparent text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:ring-2 focus:ring-blue-500";
+
+    const labelClass =
+        "block text-sm font-medium text-gray-800 dark:text-gray-200 mb-2";
+
+    const iconClass =
+        "absolute left-3 top-1/2 -translate-y-1/2 text-gray-400";
+
     return (
         <div className="min-h-screen flex items-center justify-center p-6 app-container">
 
             <div className="w-full max-w-md">
 
+                {/* Branding */}
                 <div className="text-center mb-8">
                     <div className="flex justify-center mb-4">
                         <div className="p-3 rounded-xl bg-blue-600 text-white">
@@ -77,7 +86,8 @@ function Login() {
                     </p>
                 </div>
 
-                <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl p-8 shadow-lg">
+                {/* Login Card */}
+                <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-gray-700 rounded-2xl p-8 shadow-lg">
 
                     <h2 className="text-2xl font-semibold mb-2">
                         Welcome back
@@ -90,17 +100,21 @@ function Login() {
                     <form onSubmit={handleSubmit} className="space-y-5">
 
                         <div>
-                            <label className="block text-sm font-medium mb-2">
+                            <label
+                                htmlFor="email"
+                                className={labelClass}
+                            >
                                 Email address
                             </label>
 
                             <div className="relative">
                                 <Mail
                                     size={18}
-                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                    className={iconClass}
                                 />
 
                                 <input
+                                    id="email"
                                     type="email"
                                     name="email"
                                     value={formData.email}
@@ -108,23 +122,27 @@ function Login() {
                                     placeholder="Enter your email"
                                     required
                                     autoComplete="username"
-                                    className="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-10 pr-4 py-3 bg-transparent outline-none focus:ring-2 focus:ring-blue-500"
+                                    className={inputClass}
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium mb-2">
+                            <label
+                                htmlFor="password"
+                                className={labelClass}
+                            >
                                 Password
                             </label>
 
                             <div className="relative">
                                 <LockKeyhole
                                     size={18}
-                                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                                    className={iconClass}
                                 />
 
                                 <input
+                                    id="password"
                                     type="password"
                                     name="password"
                                     value={formData.password}
@@ -132,7 +150,7 @@ function Login() {
                                     placeholder="Enter your password"
                                     required
                                     autoComplete="current-password"
-                                    className="w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-10 pr-4 py-3 bg-transparent outline-none focus:ring-2 focus:ring-blue-500"
+                                    className={inputClass}
                                 />
                             </div>
                         </div>
@@ -155,20 +173,20 @@ function Login() {
                 </div>
 
                 <div className="text-center text-sm text-gray-500 mt-6 space-y-3">
-    <p>
-        Don't have a company account?{" "}
-        <Link
-            to="/register"
-            className="text-blue-600 hover:text-blue-700 font-medium"
-        >
-            Register your company
-        </Link>
-    </p>
+                    <p>
+                        Don't have a company account?{" "}
+                        <Link
+                            to="/register"
+                            className="text-blue-600 hover:text-blue-700 font-medium"
+                        >
+                            Register your company
+                        </Link>
+                    </p>
 
-    <p>
-        Secure company access powered by ChurnIQ.
-    </p>
-</div>
+                    <p>
+                        Secure company access powered by ChurnIQ.
+                    </p>
+                </div>
 
             </div>
         </div>

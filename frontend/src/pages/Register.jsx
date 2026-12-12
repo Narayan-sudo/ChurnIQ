@@ -72,7 +72,6 @@ function Register() {
                 );
             }
 
-            // Establish the authenticated session.
             await login(token);
 
             navigate("/", { replace: true });
@@ -89,7 +88,10 @@ function Register() {
     };
 
     const inputClass =
-        "w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-10 pr-4 py-3 bg-transparent outline-none focus:ring-2 focus:ring-blue-500";
+        "w-full border border-gray-300 dark:border-gray-600 rounded-lg pl-10 pr-4 py-3 bg-transparent text-gray-900 dark:text-gray-100 placeholder:text-gray-500 dark:placeholder:text-gray-400 outline-none focus:ring-2 focus:ring-blue-500";
+
+    const labelClass =
+        "block text-sm font-medium text-gray-800 dark:text-gray-200 mb-2";
 
     const iconClass =
         "absolute left-3 top-1/2 -translate-y-1/2 text-gray-400";
@@ -117,7 +119,7 @@ function Register() {
                 </div>
 
                 {/* Registration Card */}
-                <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-2xl p-8 shadow-lg">
+                <div className="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-gray-700 rounded-2xl p-8 shadow-lg">
 
                     <h2 className="text-2xl font-semibold mb-2">
                         Create your company account
@@ -138,7 +140,10 @@ function Register() {
                             <div className="space-y-4">
 
                                 <div>
-                                    <label className="block text-sm font-medium mb-2">
+                                    <label
+                                        htmlFor="companyName"
+                                        className={labelClass}
+                                    >
                                         Company name
                                     </label>
 
@@ -146,6 +151,7 @@ function Register() {
                                         <Building2 size={18} className={iconClass} />
 
                                         <input
+                                            id="companyName"
                                             type="text"
                                             name="companyName"
                                             value={formData.companyName}
@@ -160,7 +166,10 @@ function Register() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium mb-2">
+                                    <label
+                                        htmlFor="companyEmail"
+                                        className={labelClass}
+                                    >
                                         Company email
                                     </label>
 
@@ -168,6 +177,7 @@ function Register() {
                                         <Mail size={18} className={iconClass} />
 
                                         <input
+                                            id="companyEmail"
                                             type="email"
                                             name="companyEmail"
                                             value={formData.companyEmail}
@@ -192,7 +202,10 @@ function Register() {
                             <div className="space-y-4">
 
                                 <div>
-                                    <label className="block text-sm font-medium mb-2">
+                                    <label
+                                        htmlFor="name"
+                                        className={labelClass}
+                                    >
                                         Full name
                                     </label>
 
@@ -200,6 +213,7 @@ function Register() {
                                         <User size={18} className={iconClass} />
 
                                         <input
+                                            id="name"
                                             type="text"
                                             name="name"
                                             value={formData.name}
@@ -214,7 +228,10 @@ function Register() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium mb-2">
+                                    <label
+                                        htmlFor="email"
+                                        className={labelClass}
+                                    >
                                         Administrator email
                                     </label>
 
@@ -222,6 +239,7 @@ function Register() {
                                         <Mail size={18} className={iconClass} />
 
                                         <input
+                                            id="email"
                                             type="email"
                                             name="email"
                                             value={formData.email}
@@ -235,7 +253,10 @@ function Register() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium mb-2">
+                                    <label
+                                        htmlFor="password"
+                                        className={labelClass}
+                                    >
                                         Password
                                     </label>
 
@@ -243,6 +264,7 @@ function Register() {
                                         <LockKeyhole size={18} className={iconClass} />
 
                                         <input
+                                            id="password"
                                             type="password"
                                             name="password"
                                             value={formData.password}
@@ -257,7 +279,10 @@ function Register() {
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-medium mb-2">
+                                    <label
+                                        htmlFor="confirmPassword"
+                                        className={labelClass}
+                                    >
                                         Confirm password
                                     </label>
 
@@ -265,6 +290,7 @@ function Register() {
                                         <CheckCircle size={18} className={iconClass} />
 
                                         <input
+                                            id="confirmPassword"
                                             type="password"
                                             name="confirmPassword"
                                             value={formData.confirmPassword}
