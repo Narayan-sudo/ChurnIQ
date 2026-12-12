@@ -5,12 +5,17 @@ const express = require("express");
 const cors = require("cors");
 
 const app = express();
-app.use(cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173"
-}));
+
+// Middleware
+app.use(
+    cors({
+        origin: process.env.FRONTEND_URL || "http://localhost:5173"
+    })
+);
 
 app.use(express.json());
 
+// Routes
 const predictionRoutes = require("./routes/predictionRoutes");
 const customerRoutes = require("./routes/customerRoutes");
 const analyticsRoutes = require("./routes/analyticsRoutes");
@@ -18,6 +23,7 @@ const authRoutes = require("./routes/authRoutes");
 
 const { protect } = require("./middleware/authMiddleware");
 
+// Authentication routes
 app.use("/auth", authRoutes);
 
 // Temporary protected endpoint for testing authentication
@@ -28,10 +34,7 @@ app.get("/auth/me", protect, (req, res) => {
     });
 });
 
-app.use("/", predictionRoutes);
-app.use("/customers", customerRoutes);
-app.use("/analytics", analyticsRoutes);
-
+// Public health-check endpoints
 app.get("/", (req, res) => {
     res.json({
         message: "Welcome to ChurnIQ Backend",
@@ -45,6 +48,12 @@ app.get("/health", (req, res) => {
     });
 });
 
+// Protected application routes
+app.use("/", predictionRoutes);
+app.use("/customers", customerRoutes);
+app.use("/analytics", analyticsRoutes);
+
+// Database connection
 const connectDB = require("./config/db");
 
 const startServer = async () => {
